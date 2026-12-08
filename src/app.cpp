@@ -1,4 +1,4 @@
-﻿#include "mil/app.hpp"
+#include "mil/app.hpp"
 
 #include <algorithm>
 #include <chrono>
@@ -360,7 +360,7 @@ struct AppState {
     std::string activeSavesSource;
     bool cheatsIndexFiltered = false;
     bool savesIndexLoaded = false;
-    std::string statusLine = "Carregando...";
+    std::string statusLine = "Loading...";
     std::string searchQuery;
     std::string platformNote;
     enum class FocusPane {
@@ -1119,7 +1119,7 @@ void RefreshDerivedCheatEntries(AppState& state) {
         }
 
         if (entry.summaryPtBr.empty()) {
-            entry.summaryPtBr = "Cheats agregados automaticamente a partir de fontes online.";
+            entry.summaryPtBr = "Cheats aggregated automatically from online sources.";
         }
         if (entry.summaryEnUs.empty()) {
             entry.summaryEnUs = "Cheats aggregated automatically from online sources.";
@@ -1127,7 +1127,7 @@ void RefreshDerivedCheatEntries(AppState& state) {
         entry.summary = entry.summaryPtBr;
 
         if (entry.introPtBr.empty()) {
-            entry.introPtBr = "Instalação por build detectado do jogo ou escolha manual.";
+            entry.introPtBr = "Install by detected game build or choose manually.";
         }
         if (entry.introEnUs.empty()) {
             entry.introEnUs = "Installation by detected game build or manual selection.";
@@ -1204,7 +1204,7 @@ void RefreshDerivedSaveEntries(AppState& state) {
         }
 
         if (entry.summaryPtBr.empty()) {
-            entry.summaryPtBr = u8"Backups de save agregados automaticamente a partir de repositórios públicos.";
+            entry.summaryPtBr = "Save backups aggregated automatically from public repositories.";
         }
         if (entry.summaryEnUs.empty()) {
             entry.summaryEnUs = "Save backups aggregated automatically from public repositories.";
@@ -1212,7 +1212,7 @@ void RefreshDerivedSaveEntries(AppState& state) {
         entry.summary = entry.summaryPtBr;
 
         if (entry.introPtBr.empty()) {
-            entry.introPtBr = u8"Backup automático do save atual e aplicação direta da variante selecionada.";
+            entry.introPtBr = "Automatic backup of the current save and direct application of the selected variant.";
         }
         if (entry.introEnUs.empty()) {
             entry.introEnUs = "Automatic backup of the current save and direct application of the selected variant.";
@@ -1500,7 +1500,7 @@ bool EnsureThumbPackCache(const CatalogIndex& catalog,
     }
 
     if (!allowRemoteDownload) {
-        error = "Thumb pack ausente no cache local.";
+        error = "Thumb pack missing from local cache.";
         return false;
     }
 
@@ -1592,7 +1592,7 @@ bool EnsureCheatPackCache(const CheatsIndex& index,
     }
 
     if (!allowRemoteDownload) {
-        error = "Cheat pack ausente no cache local.";
+        error = "Cheat pack missing from local cache.";
         return false;
     }
 
@@ -2617,20 +2617,20 @@ bool LoadCatalog(AppState& state,
 
     if (IsEmulatorEnvironment()) {
         if (tryLoadLocalCatalog(kSwitchLocalIndexPath,
-                                english ? "Using local synchronized catalog." : "Usando catálogo local sincronizado.")) {
+                                english ? "Using local synchronized catalog." : "Using local synchronized catalog.")) {
             return true;
         }
     }
 
     if (preferLocalCache) {
         if (tryLoadLocalCatalog(kCatalogCachePath,
-                                english ? "Using cached catalog." : "Usando catálogo em cache.")) {
+                                english ? "Using cached catalog." : "Using cached catalog.")) {
             return true;
         }
     }
 
     if (IsRyujinxGuestEnvironment() && !allowRyujinxRemote) {
-        state.statusLine = english ? "Use Refresh to download catalog cache." : u8"Use Atualizar para baixar o cache do catálogo.";
+        state.statusLine = english ? "Use Refresh to download catalog cache." : "Use Refresh to download the catalog cache.";
         return false;
     }
 
@@ -2643,7 +2643,7 @@ bool LoadCatalog(AppState& state,
             continue;
         }
         if (response.statusCode < 200 || response.statusCode >= 300) {
-            error = "HTTP " + std::to_string(response.statusCode) + " ao ler " + url;
+            error = "HTTP " + std::to_string(response.statusCode) + " while reading " + url;
             continue;
         }
 
@@ -2686,16 +2686,16 @@ bool LoadCatalog(AppState& state,
 
     if (tryLoadLocalCatalog(kCatalogCachePath,
                             english ? "Remote catalog unavailable. Using local cache."
-                                    : "Catálogo remoto indisponível. Usando cache local.")) {
+                                    : "Remote catalog unavailable. Using local cache.")) {
         return true;
     }
 
     if (tryLoadLocalCatalog(kSwitchLocalIndexPath,
-                            english ? "Using local synchronized catalog." : "Usando catálogo local sincronizado.")) {
+                            english ? "Using local synchronized catalog." : "Using local synchronized catalog.")) {
         return true;
     }
 
-    state.statusLine = std::string(english ? "Failed to load catalog: " : "Falha ao carregar catálogo: ") + error;
+    state.statusLine = std::string(english ? "Failed to load catalog: " : "Failed to load catalog: ") + error;
     return false;
 }
 
@@ -2703,23 +2703,23 @@ std::string MakeCompatibilitySummary(const CatalogEntry& entry, const InstalledT
     const std::string variantSummary = EntryHasVariants(entry) ? VariantListSummary(entry) : std::string();
     if (!title) {
         if (!variantSummary.empty()) {
-            return "Jogo não encontrado no console/emulador. Variantes disponíveis: " + variantSummary;
+            return "Game not found on console/emulator. Available variants: " + variantSummary;
         }
-        return "Jogo não encontrado no console/emulador.";
+        return "Game not found on console/emulator.";
     }
     if (title->displayVersion.empty()) {
         if (!variantSummary.empty()) {
-            return "Versão do jogo indisponível. Variantes disponíveis: " + variantSummary;
+            return "Game version unavailable. Available variants: " + variantSummary;
         }
-        return "Versão do jogo indisponível.";
+        return "Game version unavailable.";
     }
     if (EntryMatchesInstalledVersion(entry, title)) {
-        return "Compatível com a versão instalada: " + title->displayVersion;
+        return "Compatible with installed version: " + title->displayVersion;
     }
 
-    std::string message = "Atenção: pacote fora da faixa suportada para o jogo instalado (" + title->displayVersion + ").";
+    std::string message = "Warning: package outside supported range for installed game (" + title->displayVersion + ").";
     if (!variantSummary.empty()) {
-        message += " Variantes disponíveis: " + variantSummary + ".";
+        message += " Available variants: " + variantSummary + ".";
     } else {
         if (!entry.compatibility.minGameVersion.empty()) {
             message += " Min: " + entry.compatibility.minGameVersion + ".";
@@ -2728,7 +2728,7 @@ std::string MakeCompatibilitySummary(const CatalogEntry& entry, const InstalledT
             message += " Max: " + entry.compatibility.maxGameVersion + ".";
         }
         if (!entry.compatibility.exactGameVersions.empty()) {
-            message += " Exatas: ";
+            message += " Exact: ";
             for (std::size_t index = 0; index < entry.compatibility.exactGameVersions.size(); ++index) {
                 if (index > 0) {
                     message += ", ";
@@ -2786,7 +2786,7 @@ std::string BuildAutoLanguageKey(const char* ptBr, const char* enUs) {
     std::string english = enUs != nullptr ? enUs : "";
     const std::string normalized = NormalizeLanguageKeyPart(english);
     std::uint32_t hash = 2166136261u;
-    const std::string combined = portuguese + "" + english;
+    const std::string combined = portuguese + "\x1F" + english;
     for (unsigned char ch : combined) {
         hash ^= ch;
         hash *= 16777619u;
@@ -3747,14 +3747,14 @@ bool InstallResolvedEntry(AppState& state, const CatalogEntry& entry, const Cata
                                  u8"Backup salvo e variante aplicada.",
                                  "Backup saved and variant applied."),
                         100);
-            state.statusLine = std::string(UseEnglish(state) ? "Save applied: " : "Save aplicado: ") + entry.name;
+            state.statusLine = std::string(UseEnglish(state) ? "Save applied: " : "Save applied: ") + entry.name;
             std::string note;
             state.receipts = LoadInstallReceipts(note);
             ClearProgress(state);
             return true;
         }
 
-        state.statusLine = std::string(UseEnglish(state) ? "Save installation failed: " : "Falha na instalacao do save: ") + error;
+        state.statusLine = std::string(UseEnglish(state) ? "Save installation failed: " : "Save installation failed: ") + error;
         ClearProgress(state);
         return false;
     }
@@ -3789,14 +3789,14 @@ bool InstallResolvedEntry(AppState& state, const CatalogEntry& entry, const Cata
                     UiText(state, u8"Instalando pacote", "Installing package"),
                     entry.name,
                     100);
-        state.statusLine = std::string(UseEnglish(state) ? "Package installed: " : "Pacote instalado: ") + entry.name;
+        state.statusLine = std::string(UseEnglish(state) ? "Package installed: " : "Package installed: ") + entry.name;
         std::string note;
         state.receipts = LoadInstallReceipts(note);
         ClearProgress(state);
         return true;
     }
 
-    state.statusLine = std::string(UseEnglish(state) ? "Installation failed: " : "Falha na instalação: ") + error;
+    state.statusLine = std::string(UseEnglish(state) ? "Installation failed: " : "Installation failed: ") + error;
     ClearProgress(state);
     return false;
 }
@@ -3963,7 +3963,7 @@ std::string NormalizeFooterStatus(std::string text) {
     replaceAll("\n", u8" • ");
     replaceAll("\r", u8" • ");
     replaceAll("Ambiente não confirmado. Modo automático segue em fallback seguro até detectar console com confiança.",
-               "Modo automático segue em fallback");
+               "Auto mode stays in fallback");
     replaceAll("Unconfirmed environment. Auto mode remains in safe fallback until a console is detected with confidence.",
                "Auto mode stays in fallback");
     return text;
@@ -3979,7 +3979,7 @@ bool IsRyujinxGuestEnvironment() {
 
 std::string ThemeModeLabelLocalized(const AppState& state, ThemeMode mode) {
     if (!UseEnglish(state)) {
-        return mode == ThemeMode::Dark ? "Escuro" : "Claro";
+        return mode == ThemeMode::Dark ? "Dark" : "Light";
     }
     return mode == ThemeMode::Dark ? "Dark" : "Light";
 }
@@ -5851,188 +5851,212 @@ void RenderAbout(const AppState& state) {
     PrintLine(UiText(state, "- Cache: sdmc:/switch/mil_manager/cache", "- Cache: sdmc:/switch/mil_manager/cache"));
     PrintLine(UiText(state, "- Cache do índice: sdmc:/switch/mil_manager/cache/index.json", "- Catalog cache: sdmc:/switch/mil_manager/cache/index.json"));
     PrintLine(UiText(state, "- Recibos: sdmc:/switch/mil_manager/receipts", "- Receipts: sdmc:/switch/mil_manager/receipts"));
-    PrintLine(UiText(state,
-                     "- Conteúdo instalado: sdmc:/atmosphere/contents/ (saves continuam em sdmc:/)",
-                     "- Installed content: sdmc:/atmosphere/contents/ (saves remain in sdmc:/)"));
-    if (IsEmulatorEnvironment()) {
-        PrintLine(UiText(state,
-                         "- Importação do emulador: sdmc:/switch/mil_manager/cache/installed-titles-cache.json",
-                         "- Emulator import: sdmc:/switch/mil_manager/cache/installed-titles-cache.json"));
+    PrintLine("");
+    PrintLine(UiText(state, "Fonte ativa", "Active source"));
+    PrintLine("- " + (state.activeCatalogSource.empty() ? std::string("none") : state.activeCatalogSource));
+    if (!state.platformNote.empty()) {
+        PrintLine("- " + state.platformNote);
     }
     PrintLine("");
-    PrintLine(UiText(state, "Ambiente detectado", "Detected environment"));
-    PrintLine(RuntimeEnvironmentLabel(GetRuntimeEnvironment()));
-    PrintLine(std::string(UiString(state, "ui.about.loader_info", "Loader info: ", "Loader info: ")) + GetLoaderInfoSummary());
-    PrintLine("");
-    PrintLine(UiText(state, "Fonte ativa do catálogo", "Active catalog source"));
-    PrintLine(GetCatalogSourceLabel(state));
-    if (!state.catalog.catalogName.empty() || !state.catalog.catalogRevision.empty() || !state.catalog.channel.empty()) {
-        PrintLine("");
-        PrintLine(UiText(state, "Metadados do catálogo", "Catalog metadata"));
-        if (!state.catalog.catalogName.empty()) {
-            PrintLine(std::string(UiText(state, "Nome: ", "Name: ")) + state.catalog.catalogName);
-        }
-        if (!state.catalog.catalogRevision.empty()) {
-            PrintLine(std::string(UiText(state, "Revisão: ", "Revision: ")) + state.catalog.catalogRevision);
-        }
-        if (!state.catalog.channel.empty()) {
-            PrintLine(std::string(UiText(state, "Canal: ", "Channel: ")) + state.catalog.channel);
-        }
-        if (!state.catalog.generatedAt.empty()) {
-            PrintLine(std::string(UiText(state, "Gerado em: ", "Generated at: ")) + state.catalog.generatedAt);
-        }
-        if (!state.catalog.schemaVersion.empty()) {
-            PrintLine("Schema: " + state.catalog.schemaVersion);
-        }
-    }
+    PrintLine(UiText(state, "Comandos", "Controls"));
+    PrintLine(UiText(state, "- A: Instalar ou remover o item selecionado", "- A: Install or remove the selected item"));
+    PrintLine(UiText(state, "- X: Recarregar o catálogo", "- X: Reload the catalog"));
+    PrintLine(UiText(state, "- Y: Alternar idioma", "- Y: Toggle language"));
+    PrintLine(UiText(state, "- +: Pesquisar ou limpar filtro", "- +: Search or clear filter"));
+    PrintLine(UiText(state, "- B / -: Sair quando suportado pelo loader", "- B / -: Exit when supported by loader"));
 }
 
 void RenderEntries(const AppState& state, const std::vector<const CatalogEntry*>& items) {
     if (items.empty()) {
-        PrintLine(UiText(state, "Nenhum item disponível nesta seção.", "No items available in this section."));
+        PrintLine(UiText(state, "Nenhum item nesta seção com o filtro atual.", "No items in this section for the current filter."));
         return;
     }
 
     const std::size_t clampedSelection = std::min(state.selection, items.size() - 1);
-    const std::size_t windowStart = clampedSelection > 4 ? clampedSelection - 4 : 0;
-    const std::size_t windowEnd = std::min(items.size(), windowStart + 10);
-
-    PrintLine(UiText(state, "Lista", "List"));
-    for (std::size_t index = windowStart; index < windowEnd; ++index) {
+    for (std::size_t index = 0; index < items.size(); ++index) {
         const CatalogEntry& entry = *items[index];
-        const bool selected = index == clampedSelection;
-        const bool suggested = EntryIsSuggested(state, entry);
+        const char marker = index == clampedSelection ? '>' : ' ';
         const bool installed = FindReceiptForPackage(state.receipts, entry.id, nullptr);
+        const InstalledTitle* installedTitle = FindInstalledTitle(state.installedTitles, entry.titleId);
+        const std::string localizedName = entry.name;
+        const std::string localizedSummary = LocalizedEntrySummary(state, entry);
 
-        std::string prefix = selected ? "> " : "  ";
-        std::string line = prefix + entry.name;
-        if (suggested) {
-            line += UiText(state, " [SUGERIDO]", " [SUGGESTED]");
+        std::string line = std::string(1, marker) + " [" + entry.titleId + "] " + localizedName;
+        if (!entry.packageVersion.empty()) {
+            line += " (pkg " + entry.packageVersion + ")";
         }
         if (installed) {
             line += UiText(state, " [INSTALADO]", " [INSTALLED]");
+        } else if (installedTitle != nullptr) {
+            line += UiText(state, " [JOGO DETECTADO]", " [GAME DETECTED]");
         }
         PrintLine(line);
-    }
 
-    const CatalogEntry& selectedEntry = *items[clampedSelection];
-    const InstalledTitle* installedTitle = FindInstalledTitle(state.installedTitles, selectedEntry.titleId);
-
-    PrintLine("");
-    PrintLine(UiText(state, "Detalhes", "Details"));
-    if (!selectedEntry.intro.empty()) {
-        PrintLine(selectedEntry.intro);
-        PrintLine("");
+        if (index == clampedSelection) {
+            if (!localizedSummary.empty()) {
+                PrintLine("    " + localizedSummary);
+            }
+            PrintLine("    " + MakeCompatibilitySummary(entry, installedTitle));
+        }
     }
-    PrintLine(std::string(UiText(state, "Pacote: ", "Package: ")) + selectedEntry.id +
-              std::string(UseEnglish(state) ? " • Revision: " : " • Revisão: ") + selectedEntry.contentRevision);
-    PrintLine(std::string(UiText(state, "Jogo: ", "Game: ")) + selectedEntry.titleId +
-              (installedTitle ? UiText(state, " • Instalado localmente", " • Installed locally")
-                              : UiText(state, " • Não instalado", " • Not installed")));
-    if (!selectedEntry.packageVersion.empty()) {
-        PrintLine(std::string(UiText(state, "Versão do pacote: ", "Package version: ")) + selectedEntry.packageVersion);
-    }
-    if (installedTitle != nullptr && !installedTitle->displayVersion.empty()) {
-        PrintLine(std::string(UiText(state, "Versão do jogo: ", "Game version: ")) + installedTitle->displayVersion);
-    }
-    if (!selectedEntry.summary.empty()) {
-        PrintLine(selectedEntry.summary);
-    }
-    PrintLine(MakeCompatibilitySummaryLocalized(state, selectedEntry, installedTitle));
 }
 
-void Render(AppState& state) {
-    consoleClear();
-
-    PrintLine(UiText(state, "Gerenciador MIL", "MIL Manager"));
-    PrintLine(std::string(UiText(state, "Seção: ", "Section: ")) + SectionLabelLocalized(state, state.section) +
-              std::string(UseEnglish(state) ? " • Installed games: " : " • Jogos instalados: ") + std::to_string(state.installedTitles.size()) +
-              std::string(UseEnglish(state) ? " • Installed packages: " : " • Pacotes instalados: ") + std::to_string(state.receipts.size()));
-    PrintLine(std::string(UiText(state, "Idioma: ", "Language: ")) + std::string(LanguageModeLabel(state.config.language)) +
-              std::string(UseEnglish(state) ? " • Theme: " : " • Tema: ") + ThemeModeLabelLocalized(state, state.config.theme) +
-              std::string(UseEnglish(state) ? " • Search: " : " • Busca: ") + std::string(InstalledTitleScanModeLabel(state.config.scanMode)));
-    PrintLine(std::string(UiText(state, "Fonte: ", "Source: ")) + GetCatalogSourceLabel(state));
-    PrintLine(state.statusLine);
-    if (!state.platformNote.empty()) {
-        PrintLine(LocalizePlatformNote(state, state.platformNote));
-    }
-    PrintLine("");
+void Render(const AppState& state, const std::vector<const CatalogEntry*>& items) {
+    PrintLine("============================================================");
+    PrintLine(std::string("MIL Manager | ") + SectionLabelLocalized(state, state.section) +
+              (state.searchQuery.empty() ? "" : " | filter: " + state.searchQuery));
+    PrintLine("Status: " + state.statusLine);
+    PrintLine("============================================================");
 
     if (state.section == ContentSection::About) {
         RenderAbout(state);
     } else {
-        RenderEntries(state, BuildVisibleEntries(state));
+        RenderEntries(state, items);
     }
-
-    PrintLine("");
-    PrintLine(UiText(state, "Controles", "Controls"));
-    PrintLine(UiText(state,
-                     "LEFT/RIGHT muda foco • UP/DOWN navega • Y ordena • X atualiza",
-                     "LEFT/RIGHT change focus • UP/DOWN navigate • Y sort • X refresh"));
-    PrintLine(UiText(state,
-                     "A instala/remove • L alterna idioma • R alterna tema • + pesquisa • - sai",
-                     "A install/remove • L switch language • R switch theme • + search • - exit"));
 }
 
-void ReloadLocalState(AppState& state) {
-    std::string configNote;
-    state.config = LoadAppConfig(configNote);
-    ReloadLanguageStrings(state);
-    state.platformNote = configNote;
-
-    std::string receiptsNote;
-    state.receipts = LoadInstallReceipts(receiptsNote);
-}
-
-void RefreshInstalledTitles(AppState& state) {
-    if (GetRuntimeEnvironment() == RuntimeEnvironment::Unknown &&
-        GetLoaderInfoSummary() == "(empty)" &&
-        !FileHasContent(kInstalledTitlesCachePath)) {
-        state.installedTitles.clear();
-        RefreshInstalledTitleIndex(state);
-        state.platformNote = "Loader info vazio. Leitura local por NS foi bloqueada em modo seguro.";
-        InvalidateVisibleEntries(state);
+void ActivateSelectedEntry(AppState& state, const std::vector<const CatalogEntry*>& items) {
+    if (state.section == ContentSection::About || items.empty()) {
         return;
     }
 
-    std::string titlesNote;
-    state.installedTitles = LoadInstalledTitles(state.config, &state.catalog, titlesNote);
-    RefreshInstalledTitleIndex(state);
-    if (!titlesNote.empty()) {
-        state.platformNote = titlesNote;
+    const CatalogEntry& entry = *items[std::min(state.selection, items.size() - 1)];
+    const InstalledTitle* installedTitle = FindInstalledTitle(state.installedTitles, entry.titleId);
+
+    InstallReceipt existingReceipt;
+    if (FindReceiptForPackage(state.receipts, entry.id, &existingReceipt)) {
+        if (entry.section == ContentSection::SaveGames) {
+            SetProgress(state,
+                        UiString(state, "ui.progress.removing_save", "Restaurando save", "Restoring save"),
+                        entry.name,
+                        25);
+        } else {
+            SetProgress(state,
+                        UiText(state, "Removendo pacote", "Removing package"),
+                        entry.name,
+                        25);
+        }
+        std::string error;
+        if (UninstallPackage(existingReceipt, error)) {
+            if (entry.section == ContentSection::SaveGames) {
+                SetProgress(state,
+                            UiString(state, "ui.progress.removing_save", "Restaurando save", "Restoring save"),
+                            UiString(state,
+                                     "ui.progress.save_backup_restored",
+                                     "Backup do save restaurado.",
+                                     "Save backup restored."),
+                            100);
+                state.statusLine = std::string(UseEnglish(state) ? "Save restored: " : "Save restored: ") + entry.name;
+            } else {
+                SetProgress(state,
+                            UiText(state, "Removendo pacote", "Removing package"),
+                            entry.name,
+                            100);
+                state.statusLine = std::string(UseEnglish(state) ? "Package removed: " : "Package removed: ") + entry.name;
+            }
+            std::string note;
+            state.receipts = LoadInstallReceipts(note);
+            ClearProgress(state);
+        } else {
+            state.statusLine = std::string(UseEnglish(state) ? "Failed to remove: " : "Failed to remove: ") + error;
+            ClearProgress(state);
+        }
+        return;
     }
+
+    std::string confirmTitle;
+    std::string confirmMessage;
+    if (ShouldConfirmInstall(state, entry, installedTitle, confirmTitle, confirmMessage)) {
+        ShowInstallConfirmation(state, entry, confirmTitle, confirmMessage);
+        return;
+    }
+
+    if (entry.section == ContentSection::Cheats && EntryUsesCheatsIndex(state, entry)) {
+        BeginCheatIndexInstall(state, entry, installedTitle, false);
+        return;
+    }
+
+    BeginVariantAwareInstall(state, entry, installedTitle, false);
+}
+
+void ConfirmPendingInstall(AppState& state) {
+    if (!state.installConfirmVisible) {
+        return;
+    }
+
+    const CatalogEntry* entry = FindVisibleEntryById(state, state.installConfirmEntryId);
+    ClearInstallConfirmation(state);
+    if (entry == nullptr) {
+        return;
+    }
+
+    const InstalledTitle* installedTitle = FindInstalledTitle(state.installedTitles, entry->titleId);
+    if (entry->section == ContentSection::Cheats && EntryUsesCheatsIndex(state, *entry)) {
+        BeginCheatIndexInstall(state, *entry, installedTitle, true);
+        return;
+    }
+
+    BeginVariantAwareInstall(state, *entry, installedTitle, true);
+}
+
+void ConfirmVariantSelection(AppState& state) {
+    if (!state.variantSelectVisible) {
+        return;
+    }
+
+    const CatalogEntry* entry = FindVisibleEntryById(state, state.variantSelectEntryId);
+    const CatalogVariant* selectedVariant = entry != nullptr ? SelectedVariantForPopup(state, *entry) : nullptr;
+    ClearVariantSelection(state);
+    if (entry == nullptr || selectedVariant == nullptr) {
+        return;
+    }
+
+    InstallResolvedEntry(state, *entry, selectedVariant);
+}
+
+void ConfirmCheatBuildSelection(AppState& state) {
+    if (!state.cheatBuildSelectVisible) {
+        return;
+    }
+
+    const CatalogEntry* entry = FindCheatBuildEntryForPopup(state);
+    const CheatBuildRecord* selectedBuild =
+        entry != nullptr ? SelectedCheatBuildForPopup(state, state.cheatsIndex, *entry) : nullptr;
+    ClearCheatBuildSelection(state);
+    if (entry == nullptr || selectedBuild == nullptr) {
+        return;
+    }
+
+    InstallCheatBuild(state, *entry, *selectedBuild);
+}
+
+void CycleSection(AppState& state, int delta) {
+    const std::vector<ContentSection> sections = {
+        ContentSection::Translations,
+        ContentSection::ModsTools,
+        ContentSection::Cheats,
+        ContentSection::SaveGames,
+        ContentSection::About,
+    };
+
+    std::size_t currentIndex = 0;
+    for (std::size_t index = 0; index < sections.size(); ++index) {
+        if (sections[index] == state.section) {
+            currentIndex = index;
+            break;
+        }
+    }
+
+    const std::size_t count = sections.size();
+    const std::size_t nextIndex = static_cast<std::size_t>((static_cast<int>(currentIndex) + delta + static_cast<int>(count)) %
+                                                            static_cast<int>(count));
+    state.section = sections[nextIndex];
+    state.selection = 0;
     InvalidateVisibleEntries(state);
-}
-
-void CycleLanguage(AppState& state) {
-    switch (state.config.language) {
-        case LanguageMode::PtBr:
-            state.config.language = LanguageMode::EnUs;
-            break;
-        case LanguageMode::EnUs:
-        default:
-            state.config.language = LanguageMode::PtBr;
-            break;
-    }
-
-    std::string saveError;
-    if (SaveAppConfig(state.config, saveError)) {
-        ReloadLanguageStrings(state);
-        state.statusLine = UiString(state, "ui.status.language_saved", "Idioma salvo em settings.ini", "Language saved to settings.ini");
-    } else {
-        state.statusLine = saveError;
-    }
-}
-
-void CycleTheme(AppState& state) {
-    state.config.theme = state.config.theme == ThemeMode::Dark ? ThemeMode::Light : ThemeMode::Dark;
-
-    std::string saveError;
-    if (SaveAppConfig(state.config, saveError)) {
-        state.statusLine = std::string(UiString(state, "ui.status.theme_changed", "Tema alterado para ", "Theme changed to ")) +
-                           ThemeModeLabelLocalized(state, state.config.theme);
-    } else {
-        state.statusLine = saveError;
+    if (state.section == ContentSection::Cheats) {
+        EnsureCheatsIndexReady(state, false);
+    } else if (state.section == ContentSection::SaveGames) {
+        EnsureSavesIndexReady(state, false);
     }
 }
 
@@ -6049,565 +6073,314 @@ void CycleSortMode(AppState& state) {
             state.sortMode = SortMode::Recommended;
             break;
     }
-
     state.selection = 0;
     InvalidateVisibleEntries(state);
-    state.statusLine = std::string(UiText(state, "Ordenação: ", "Sort mode: ")) + SortModeLabel(state, state.sortMode);
+    state.statusLine = std::string(UiText(state, "Ordenação: ", "Sort: ")) + SortModeLabel(state, state.sortMode);
 }
 
-void HandleSelectionAction(AppState& state) {
-    if (state.section == ContentSection::About) {
-        return;
-    }
+void ToggleLanguage(AppState& state) {
+    state.config.language = state.config.language == LanguageMode::PtBr ? LanguageMode::EnUs : LanguageMode::PtBr;
+    ReloadLanguageStrings(state);
+    std::string error;
+    SaveConfig(state.config, error);
+    state.statusLine = state.config.language == LanguageMode::EnUs ? "Language: English (en-US)" : "Idioma: Português (pt-BR)";
+}
 
-    const auto items = BuildVisibleEntries(state);
-    if (items.empty()) {
-        return;
-    }
+void ToggleTheme(AppState& state) {
+    state.config.theme = state.config.theme == ThemeMode::Dark ? ThemeMode::Light : ThemeMode::Dark;
+    std::string error;
+    SaveConfig(state.config, error);
+    state.statusLine = std::string(UiText(state, "Tema: ", "Theme: ")) + ThemeModeLabelLocalized(state, state.config.theme);
+}
 
-    const CatalogEntry& entry = *items[std::min(state.selection, items.size() - 1)];
-    InstallReceipt receipt;
-    if (FindReceiptForPackage(state.receipts, entry.id, &receipt)) {
-        std::string error;
-        if (receipt.installType == "save") {
-            SetProgress(state,
-                        UiString(state, "ui.progress.restoring_save", u8"Restaurando save", "Restoring save"),
-                        entry.name,
-                        20);
+void RefreshState(AppState& state) {
+    SetProgress(state,
+                UiText(state, u8"Atualizando", "Refreshing"),
+                UiText(state, u8"Atualizando catálogo e títulos...", "Refreshing catalog and titles..."),
+                15);
+    const bool allowRyujinxRemote = IsRyujinxGuestEnvironment();
+    LoadCatalog(state, false, true, true, allowRyujinxRemote);
+    SetProgress(state,
+                UiText(state, u8"Atualizando", "Refreshing"),
+                UiText(state, u8"Detectando títulos instalados...", "Detecting installed titles..."),
+                75);
+    state.installedTitles = DetectInstalledTitles(state.config, state.catalog, state.platformNote);
+    RefreshInstalledTitleIndex(state);
+    std::string note;
+    state.receipts = LoadInstallReceipts(note);
+    if (state.section == ContentSection::Cheats) {
+        EnsureCheatsIndexReady(state, true, allowRyujinxRemote);
+    } else if (state.section == ContentSection::SaveGames) {
+        EnsureSavesIndexReady(state, true, allowRyujinxRemote);
+    }
+    state.selection = 0;
+    InvalidateVisibleEntries(state);
+    SetProgress(state,
+                UiText(state, u8"Atualizando", "Refreshing"),
+                UiText(state, u8"Concluído.", "Done."),
+                100);
+    ClearProgress(state);
+}
+
+void HandleTouchInput(AppState& state, const std::vector<const CatalogEntry*>& items) {
+    hidTouchRead(&state.touchState, 0);
+    const s32 touchCount = hidTouchCount(&state.touchState);
+    if (touchCount <= 0) {
+        if (state.touchActive) {
+            const TouchTarget releasedTarget = state.activeTouchTarget;
+            state.touchActive = false;
+            state.activeTouchTarget = {};
+
+            if (releasedTarget.kind == TouchTargetKind::ConfirmYesButton) {
+                ConfirmPendingInstall(state);
+            } else if (releasedTarget.kind == TouchTargetKind::ConfirmNoButton) {
+                ClearInstallConfirmation(state);
+            } else if (releasedTarget.kind == TouchTargetKind::VariantOption && releasedTarget.index >= 0) {
+                state.variantSelectSelection = static_cast<std::size_t>(releasedTarget.index);
+            } else if (releasedTarget.kind == TouchTargetKind::VariantConfirmButton) {
+                ConfirmVariantSelection(state);
+            } else if (releasedTarget.kind == TouchTargetKind::VariantCancelButton) {
+                ClearVariantSelection(state);
+            } else if (releasedTarget.kind == TouchTargetKind::CheatBuildOption && releasedTarget.index >= 0) {
+                state.cheatBuildSelection = static_cast<std::size_t>(releasedTarget.index);
+            } else if (releasedTarget.kind == TouchTargetKind::CheatBuildConfirmButton) {
+                ConfirmCheatBuildSelection(state);
+            } else if (releasedTarget.kind == TouchTargetKind::CheatBuildCancelButton) {
+                ClearCheatBuildSelection(state);
+            } else if (!state.installConfirmVisible && !state.variantSelectVisible && !state.cheatBuildSelectVisible) {
+                if (releasedTarget.kind == TouchTargetKind::Section && releasedTarget.index >= 0) {
+                    const std::vector<ContentSection> sections = {
+                        ContentSection::Translations,
+                        ContentSection::ModsTools,
+                        ContentSection::Cheats,
+                        ContentSection::SaveGames,
+                        ContentSection::About,
+                    };
+                    if (static_cast<std::size_t>(releasedTarget.index) < sections.size()) {
+                        state.section = sections[static_cast<std::size_t>(releasedTarget.index)];
+                        state.selection = 0;
+                        state.focus = AppState::FocusPane::Sections;
+                        InvalidateVisibleEntries(state);
+                        if (state.section == ContentSection::Cheats) {
+                            EnsureCheatsIndexReady(state, false);
+                        } else if (state.section == ContentSection::SaveGames) {
+                            EnsureSavesIndexReady(state, false);
+                        }
+                    }
+                } else if (releasedTarget.kind == TouchTargetKind::Entry && releasedTarget.index >= 0 && !items.empty()) {
+                    state.selection = std::min(static_cast<std::size_t>(releasedTarget.index), items.size() - 1);
+                    state.focus = AppState::FocusPane::Catalog;
+                } else if (releasedTarget.kind == TouchTargetKind::ActionButton) {
+                    ActivateSelectedEntry(state, items);
+                } else if (releasedTarget.kind == TouchTargetKind::SearchButton) {
+                    OpenSearchDialog(state);
+                } else if (releasedTarget.kind == TouchTargetKind::SortButton) {
+                    CycleSortMode(state);
+                } else if (releasedTarget.kind == TouchTargetKind::RefreshButton) {
+                    RefreshState(state);
+                } else if (releasedTarget.kind == TouchTargetKind::LanguageButton) {
+                    ToggleLanguage(state);
+                } else if (releasedTarget.kind == TouchTargetKind::ThemeButton) {
+                    ToggleTheme(state);
+                }
+            }
         }
-        if (UninstallPackage(receipt, error)) {
-            state.statusLine = std::string(UseEnglish(state) ? "Package removed: " : "Pacote removido: ") + entry.name;
-            std::string note;
-            state.receipts = LoadInstallReceipts(note);
-            ClearProgress(state);
+        return;
+    }
+
+    const HidTouchPosition pos = hidTouchGetPosition(&state.touchState, 0);
+    const int touchX = static_cast<int>(pos.x);
+    const int touchY = static_cast<int>(pos.y);
+    const TouchTarget hitTarget = HitTestTouchTarget(state, items, touchX, touchY);
+
+    if (!state.touchActive) {
+        state.touchActive = true;
+        state.lastTouchX = touchX;
+        state.lastTouchY = touchY;
+        state.activeTouchTarget = hitTarget;
+        return;
+    }
+
+    if (!SameTouchTarget(state.activeTouchTarget, hitTarget)) {
+        state.activeTouchTarget = {};
+    }
+    state.lastTouchX = touchX;
+    state.lastTouchY = touchY;
+}
+
+void HandlePadInput(AppState& state, const std::vector<const CatalogEntry*>& items, u64 keysDown) {
+    if (state.installConfirmVisible) {
+        if (keysDown & HidNpadButton_A) {
+            ConfirmPendingInstall(state);
+        } else if (keysDown & HidNpadButton_B) {
+            ClearInstallConfirmation(state);
+        }
+        return;
+    }
+
+    if (state.variantSelectVisible) {
+        if (keysDown & HidNpadButton_Up) {
+            if (!state.variantSelectIds.empty()) {
+                state.variantSelectSelection =
+                    state.variantSelectSelection == 0 ? state.variantSelectIds.size() - 1 : state.variantSelectSelection - 1;
+            }
+        } else if (keysDown & HidNpadButton_Down) {
+            if (!state.variantSelectIds.empty()) {
+                state.variantSelectSelection = (state.variantSelectSelection + 1) % state.variantSelectIds.size();
+            }
+        } else if (keysDown & HidNpadButton_A) {
+            ConfirmVariantSelection(state);
+        } else if (keysDown & HidNpadButton_B) {
+            ClearVariantSelection(state);
+        }
+        return;
+    }
+
+    if (state.cheatBuildSelectVisible) {
+        if (keysDown & HidNpadButton_Up) {
+            if (!state.cheatBuildIds.empty()) {
+                state.cheatBuildSelection =
+                    state.cheatBuildSelection == 0 ? state.cheatBuildIds.size() - 1 : state.cheatBuildSelection - 1;
+            }
+        } else if (keysDown & HidNpadButton_Down) {
+            if (!state.cheatBuildIds.empty()) {
+                state.cheatBuildSelection = (state.cheatBuildSelection + 1) % state.cheatBuildIds.size();
+            }
+        } else if (keysDown & HidNpadButton_A) {
+            ConfirmCheatBuildSelection(state);
+        } else if (keysDown & HidNpadButton_B) {
+            ClearCheatBuildSelection(state);
+        }
+        return;
+    }
+
+    if (keysDown & HidNpadButton_L) {
+        ToggleLanguage(state);
+    } else if (keysDown & HidNpadButton_R) {
+        ToggleTheme(state);
+    } else if (keysDown & HidNpadButton_Plus) {
+        OpenSearchDialog(state);
+    } else if (keysDown & HidNpadButton_X) {
+        RefreshState(state);
+    } else if (keysDown & HidNpadButton_Y) {
+        CycleSortMode(state);
+    } else if (keysDown & HidNpadButton_A) {
+        ActivateSelectedEntry(state, items);
+    } else if (keysDown & HidNpadButton_Left) {
+        state.focus = AppState::FocusPane::Sections;
+    } else if (keysDown & HidNpadButton_Right) {
+        if (state.section != ContentSection::About && !items.empty()) {
+            state.focus = AppState::FocusPane::Catalog;
+        }
+    } else if (keysDown & HidNpadButton_Up) {
+        if (state.focus == AppState::FocusPane::Sections) {
+            CycleSection(state, -1);
+        } else if (!items.empty()) {
+            state.selection = state.selection == 0 ? items.size() - 1 : state.selection - 1;
+        }
+    } else if (keysDown & HidNpadButton_Down) {
+        if (state.focus == AppState::FocusPane::Sections) {
+            CycleSection(state, 1);
+        } else if (!items.empty()) {
+            state.selection = (state.selection + 1) % items.size();
+        }
+    } else if ((keysDown & HidNpadButton_B) || (keysDown & HidNpadButton_Minus)) {
+        if (CanUseExitControl() && IsHomebrewLoaderEnvironment()) {
+            state.exitRequested = true;
         } else {
-            state.statusLine = error;
-            ClearProgress(state);
+            state.statusLine = UiText(state,
+                                      "Saída indisponível neste ambiente.",
+                                      "Exit is unavailable in this environment.");
         }
-        return;
-    }
-
-    const InstalledTitle* installedTitle = FindInstalledTitle(state.installedTitles, entry.titleId);
-    std::string confirmTitle;
-    std::string confirmMessage;
-    if (ShouldConfirmInstall(state, entry, installedTitle, confirmTitle, confirmMessage)) {
-        ShowInstallConfirmation(state, entry, confirmTitle, confirmMessage);
-        return;
-    }
-
-    if (entry.section == ContentSection::Cheats) {
-        BeginCheatIndexInstall(state, entry, installedTitle, false);
-        return;
-    }
-
-    if (entry.section == ContentSection::SaveGames) {
-        BeginVariantAwareInstall(state, entry, installedTitle, true);
-        return;
-    }
-
-    BeginVariantAwareInstall(state, entry, installedTitle, false);
-}
-
-void ConfirmPendingInstall(AppState& state) {
-    const CatalogEntry* entry = FindVisibleEntryById(state, state.installConfirmEntryId);
-    if (entry == nullptr) {
-        ClearInstallConfirmation(state);
-        state.statusLine = UiText(state, "Entrada não encontrada para instalação.", "Entry not found for installation.");
-        return;
-    }
-
-    ClearInstallConfirmation(state);
-    const InstalledTitle* installedTitle = FindInstalledTitle(state.installedTitles, entry->titleId);
-    if (entry->section == ContentSection::Cheats) {
-        BeginCheatIndexInstall(state, *entry, installedTitle, true);
-        return;
-    }
-    BeginVariantAwareInstall(state, *entry, installedTitle, true);
-}
-
-void ConfirmSelectedVariantInstall(AppState& state) {
-    const CatalogEntry* entry = FindVisibleEntryById(state, state.variantSelectEntryId);
-    if (entry == nullptr) {
-        ClearVariantSelection(state);
-        state.statusLine = UiText(state, "Entrada não encontrada para instalação.", "Entry not found for installation.");
-        return;
-    }
-
-    const CatalogVariant* variant = SelectedVariantForPopup(state, *entry);
-    ClearVariantSelection(state);
-    if (variant == nullptr) {
-        state.statusLine = UiText(state, "Nenhuma variante selecionada.", "No variant selected.");
-        return;
-    }
-
-    InstallResolvedEntry(state, *entry, variant);
-}
-
-void ConfirmSelectedCheatBuildInstall(AppState& state) {
-    const CatalogEntry* entry = FindCheatBuildEntryForPopup(state);
-    if (entry == nullptr) {
-        ClearCheatBuildSelection(state);
-        state.statusLine = UiText(state, "Entrada não encontrada para instalação.", "Entry not found for installation.");
-        return;
-    }
-
-    const CheatBuildRecord* build = SelectedCheatBuildForPopup(state, state.cheatsIndex, *entry);
-    ClearCheatBuildSelection(state);
-    if (build == nullptr) {
-        state.statusLine = UiText(state, "Nenhum build de cheat selecionado.", "No cheat build selected.");
-        return;
-    }
-
-    InstallCheatBuild(state, *entry, *build);
-}
-
-void PreviewTouchTarget(AppState& state, const TouchTarget& target) {
-    const std::vector<ContentSection> sections = {
-        ContentSection::Translations,
-        ContentSection::ModsTools,
-        ContentSection::Cheats,
-        ContentSection::SaveGames,
-        ContentSection::About,
-    };
-
-    switch (target.kind) {
-        case TouchTargetKind::Section:
-            if (target.index >= 0 && static_cast<std::size_t>(target.index) < sections.size()) {
-                state.focus = AppState::FocusPane::Sections;
-                state.section = sections[static_cast<std::size_t>(target.index)];
-                state.selection = 0;
-                InvalidateVisibleEntries(state);
-                EnsureCheatsIndexReady(state, false);
-                EnsureSavesIndexReady(state, false);
-            }
-            break;
-        case TouchTargetKind::Entry:
-            if (target.index >= 0) {
-                state.focus = AppState::FocusPane::Catalog;
-                state.selection = static_cast<std::size_t>(target.index);
-            }
-            break;
-        default:
-            break;
     }
 }
 
-void ActivateTouchTarget(AppState& state, const TouchTarget& target) {
-    switch (target.kind) {
-        case TouchTargetKind::SortButton:
-            CycleSortMode(state);
-            break;
-        case TouchTargetKind::LanguageButton:
-            CycleLanguage(state);
-            break;
-        case TouchTargetKind::ThemeButton:
-            CycleTheme(state);
-            break;
-        case TouchTargetKind::SearchButton:
-            OpenSearchDialog(state);
-            break;
-        case TouchTargetKind::RefreshButton: {
-            SetProgress(state,
-                        UiText(state, u8"Atualizando", "Refreshing"),
-                        UiText(state, u8"Recarregando dados locais...", "Reloading local data..."),
-                        10);
-            ReloadLocalState(state);
-            const bool allowNetworkRefresh = !IsRyujinxGuestEnvironment();
-            SetProgress(state,
-                        UiText(state, u8"Atualizando", "Refreshing"),
-                        allowNetworkRefresh
-                            ? UiString(state,
-                                       "ui.progress.checking_catalog_and_cache",
-                                       u8"Verificando catálogo e cache...",
-                                       "Checking catalog and cache...")
-                            : UiString(state,
-                                       "ui.progress.using_local_catalog_cache",
-                                       u8"Usando cache local do catálogo...",
-                                       "Using local catalog cache..."),
-                        35);
-            if (LoadCatalog(state, false, allowNetworkRefresh, allowNetworkRefresh, allowNetworkRefresh)) {
-                SetProgress(state,
-                            UiText(state, u8"Atualizando", "Refreshing"),
-                            UiText(state, u8"Lendo títulos instalados...", "Reading installed titles..."),
-                            60);
-                RefreshInstalledTitles(state);
-                if (state.section == ContentSection::Cheats) {
-                    SetProgress(state,
-                                UiText(state, u8"Atualizando", "Refreshing"),
-                                UiText(state,
-                                       allowNetworkRefresh ? u8"Atualizando índice de trapaças..." : u8"Usando índice local de trapaças...",
-                                       allowNetworkRefresh ? "Updating cheats index..." : "Using local cheats index..."),
-                                82);
-                    EnsureCheatsIndexReady(state, allowNetworkRefresh, allowNetworkRefresh);
-                } else if (state.section == ContentSection::SaveGames) {
-                    SetProgress(state,
-                                UiText(state, u8"Atualizando", "Refreshing"),
-                                UiText(state,
-                                       allowNetworkRefresh ? u8"Atualizando índice de saves..." : u8"Usando índice local de saves...",
-                                       allowNetworkRefresh ? "Updating saves index..." : "Using local saves index..."),
-                                82);
-                    EnsureSavesIndexReady(state, allowNetworkRefresh, allowNetworkRefresh);
-                }
-                state.statusLine = UiString(state,
-                                            "ui.status.catalog_and_title_search_updated",
-                                            "Catálogo e busca de títulos atualizados.",
-                                            "Catalog and title search updated.");
-            }
-            SetProgress(state, UiText(state, u8"Atualizando", "Refreshing"), UiText(state, u8"Concluído.", "Done."), 100);
-            ClearProgress(state);
-            break;
-        }
-        case TouchTargetKind::ActionButton:
-            HandleSelectionAction(state);
-            if (!state.installConfirmVisible && !state.variantSelectVisible && !state.cheatBuildSelectVisible) {
-                ReloadLocalState(state);
-                RefreshInstalledTitles(state);
-                if (state.section == ContentSection::Cheats) {
-                    EnsureCheatsIndexReady(state, !IsRyujinxGuestEnvironment());
-                }
-            }
-            break;
-        default:
-            break;
+void StartThumbnailWorker(AppState& state) {
+    if (state.thumbnailWorkerEnabled) {
+        return;
     }
+    state.thumbnailWorkerStop = false;
+    state.thumbnailWorkerBusy = false;
+    state.thumbnailWorker = std::thread(ThumbnailWorkerMain, &state);
+    state.thumbnailWorkerEnabled = true;
+}
+
+void StopThumbnailWorker(AppState& state) {
+    if (!state.thumbnailWorkerEnabled) {
+        return;
+    }
+    {
+        const std::lock_guard<std::mutex> lock(state.thumbnailMutex);
+        state.thumbnailWorkerStop = true;
+        state.pendingThumbnailUrl.clear();
+        state.pendingThumbnailFallbackUrl.clear();
+        state.pendingThumbnailPath.clear();
+    }
+    if (state.thumbnailWorker.joinable()) {
+        state.thumbnailWorker.join();
+    }
+    state.thumbnailWorkerEnabled = false;
+    state.thumbnailWorkerBusy = false;
 }
 
 }  // namespace
 
-int RunApplication() {
-    padConfigureInput(1, HidNpadStyleSet_NpadStandard);
-
-    PadState pad;
-    padInitializeDefault(&pad);
+int RunApp() {
+    AppState state;
+    std::string configError;
+    LoadConfig(state.config, configError);
+    ReloadLanguageStrings(state);
 
     PlatformSession session;
-    AppState state;
+    std::string platformError;
+    if (!InitializePlatform(session, platformError)) {
+        Render(session, state, {});
+        return 1;
+    }
     state.activeSession = &session;
 
-    std::string platformInitNote;
-    InitializePlatform(session, platformInitNote);
-    state.platformNote = platformInitNote;
-    state.thumbnailWorkerEnabled = false;
+    StartThumbnailWorker(state);
 
-    ReloadLocalState(state);
-    if (LoadCatalog(state, true)) {
-        RefreshInstalledTitles(state);
-        state.statusLine = UseEnglish(state) ? "Ready. Catalog and local title state loaded."
-                                             : "Pronto. Catálogo e estado local dos títulos carregados.";
-    } else {
-        RefreshInstalledTitles(state);
+    const bool preferLocalCache = IsRyujinxGuestEnvironment();
+    LoadCatalog(state, preferLocalCache, true, !preferLocalCache, false);
+    state.installedTitles = DetectInstalledTitles(state.config, state.catalog, state.platformNote);
+    RefreshInstalledTitleIndex(state);
+    std::string receiptsNote;
+    state.receipts = LoadInstallReceipts(receiptsNote);
+
+    if (state.section == ContentSection::Cheats) {
+        EnsureCheatsIndexReady(state, false);
+    } else if (state.section == ContentSection::SaveGames) {
+        EnsureSavesIndexReady(state, false);
     }
 
-    const std::vector<ContentSection> sections = {
-        ContentSection::Translations,
-        ContentSection::ModsTools,
-        ContentSection::Cheats,
-        ContentSection::SaveGames,
-        ContentSection::About,
-    };
-
-    while (appletMainLoop()) {
+    while (appletMainLoop() && !state.exitRequested) {
         ++state.frameCounter;
+        PadState pad;
         padUpdate(&pad);
-        const u64 buttonsDown = padGetButtonsDown(&pad);
+        const u64 keysDown = padGetButtonsDown(&pad);
 
-        std::size_t currentSectionIndex = std::find(sections.begin(), sections.end(), state.section) - sections.begin();
-        auto visibleEntries = BuildVisibleEntries(state);
-        PrefetchVisibleThumbnail(state, visibleEntries);
+        const auto& items = BuildVisibleEntries(state);
+        if (keysDown != 0) {
+            HandlePadInput(state, items, keysDown);
+        }
+        HandleTouchInput(state, items);
 
-        if (state.installConfirmVisible) {
-            HidTouchScreenState modalTouchState {};
-            const size_t modalTouchStates = hidGetTouchScreenStates(&modalTouchState, 1);
-            const bool modalIsTouching = modalTouchStates > 0 && modalTouchState.count > 0;
-            if (modalIsTouching) {
-                state.lastTouchX = static_cast<int>(modalTouchState.touches[0].x);
-                state.lastTouchY = static_cast<int>(modalTouchState.touches[0].y);
-                const TouchTarget currentTouchTarget =
-                    HitTestTouchTarget(state, visibleEntries, state.lastTouchX, state.lastTouchY);
-                state.touchActive = true;
-                state.activeTouchTarget = currentTouchTarget;
-            } else if (state.touchActive) {
-                const TouchTarget releasedTarget = HitTestTouchTarget(state, visibleEntries, state.lastTouchX, state.lastTouchY);
-                if (SameTouchTarget(state.activeTouchTarget, releasedTarget)) {
-                    if (releasedTarget.kind == TouchTargetKind::ConfirmYesButton) {
-                        ConfirmPendingInstall(state);
-                        if (!state.installConfirmVisible && !state.variantSelectVisible && !state.cheatBuildSelectVisible) {
-                            ReloadLocalState(state);
-                            RefreshInstalledTitles(state);
-                        }
-                    } else if (releasedTarget.kind == TouchTargetKind::ConfirmNoButton) {
-                        ClearInstallConfirmation(state);
-                        state.statusLine = UiText(state, "Instalação cancelada.", "Installation cancelled.");
-                    }
-                }
-                state.touchActive = false;
-                state.activeTouchTarget = {};
-            }
-            if (buttonsDown & HidNpadButton_A) {
-                ConfirmPendingInstall(state);
-                if (!state.installConfirmVisible && !state.variantSelectVisible && !state.cheatBuildSelectVisible) {
-                    ReloadLocalState(state);
-                    RefreshInstalledTitles(state);
-                }
-            } else if (buttonsDown & HidNpadButton_B) {
-                ClearInstallConfirmation(state);
-                state.statusLine = UiText(state, "Instalação cancelada.", "Installation cancelled.");
-            }
-
-            visibleEntries = BuildVisibleEntries(state);
-            RenderUi(session, state, visibleEntries);
-            continue;
+        const auto& updatedItems = BuildVisibleEntries(state);
+        if (!updatedItems.empty() && state.selection >= updatedItems.size()) {
+            state.selection = updatedItems.size() - 1;
+        } else if (updatedItems.empty()) {
+            state.selection = 0;
         }
 
-        if (state.variantSelectVisible) {
-            HidTouchScreenState modalTouchState {};
-            const size_t modalTouchStates = hidGetTouchScreenStates(&modalTouchState, 1);
-            const bool modalIsTouching = modalTouchStates > 0 && modalTouchState.count > 0;
-            if (modalIsTouching) {
-                state.lastTouchX = static_cast<int>(modalTouchState.touches[0].x);
-                state.lastTouchY = static_cast<int>(modalTouchState.touches[0].y);
-                const TouchTarget currentTouchTarget =
-                    HitTestTouchTarget(state, visibleEntries, state.lastTouchX, state.lastTouchY);
-                if (currentTouchTarget.kind == TouchTargetKind::VariantOption && currentTouchTarget.index >= 0) {
-                    state.variantSelectSelection = static_cast<std::size_t>(currentTouchTarget.index);
-                }
-                state.touchActive = true;
-                state.activeTouchTarget = currentTouchTarget;
-            } else if (state.touchActive) {
-                const TouchTarget releasedTarget = HitTestTouchTarget(state, visibleEntries, state.lastTouchX, state.lastTouchY);
-                if (SameTouchTarget(state.activeTouchTarget, releasedTarget)) {
-                    if (releasedTarget.kind == TouchTargetKind::VariantOption && releasedTarget.index >= 0) {
-                        state.variantSelectSelection = static_cast<std::size_t>(releasedTarget.index);
-                    } else if (releasedTarget.kind == TouchTargetKind::VariantConfirmButton) {
-                        ConfirmSelectedVariantInstall(state);
-                        ReloadLocalState(state);
-                        RefreshInstalledTitles(state);
-                    } else if (releasedTarget.kind == TouchTargetKind::VariantCancelButton) {
-                        ClearVariantSelection(state);
-                        state.statusLine = UiText(state, "Instalação cancelada.", "Installation cancelled.");
-                    }
-                }
-                state.touchActive = false;
-                state.activeTouchTarget = {};
-            }
-
-            if (buttonsDown & HidNpadButton_Down) {
-                if (!state.variantSelectIds.empty()) {
-                    state.variantSelectSelection = std::min(state.variantSelectSelection + 1, state.variantSelectIds.size() - 1);
-                }
-            }
-            if (buttonsDown & HidNpadButton_Up) {
-                if (state.variantSelectSelection > 0) {
-                    state.variantSelectSelection -= 1;
-                }
-            }
-            if (buttonsDown & HidNpadButton_A) {
-                ConfirmSelectedVariantInstall(state);
-                ReloadLocalState(state);
-                RefreshInstalledTitles(state);
-            } else if (buttonsDown & HidNpadButton_B) {
-                ClearVariantSelection(state);
-                state.statusLine = UiText(state, "Instalação cancelada.", "Installation cancelled.");
-            }
-
-            visibleEntries = BuildVisibleEntries(state);
-            RenderUi(session, state, visibleEntries);
-            continue;
-        }
-
-        if (state.cheatBuildSelectVisible) {
-            HidTouchScreenState modalTouchState {};
-            const size_t modalTouchStates = hidGetTouchScreenStates(&modalTouchState, 1);
-            const bool modalIsTouching = modalTouchStates > 0 && modalTouchState.count > 0;
-            if (modalIsTouching) {
-                state.lastTouchX = static_cast<int>(modalTouchState.touches[0].x);
-                state.lastTouchY = static_cast<int>(modalTouchState.touches[0].y);
-                const TouchTarget currentTouchTarget =
-                    HitTestTouchTarget(state, visibleEntries, state.lastTouchX, state.lastTouchY);
-                if (currentTouchTarget.kind == TouchTargetKind::CheatBuildOption && currentTouchTarget.index >= 0) {
-                    state.cheatBuildSelection = static_cast<std::size_t>(currentTouchTarget.index);
-                }
-                state.touchActive = true;
-                state.activeTouchTarget = currentTouchTarget;
-            } else if (state.touchActive) {
-                const TouchTarget releasedTarget = HitTestTouchTarget(state, visibleEntries, state.lastTouchX, state.lastTouchY);
-                if (SameTouchTarget(state.activeTouchTarget, releasedTarget)) {
-                    if (releasedTarget.kind == TouchTargetKind::CheatBuildOption && releasedTarget.index >= 0) {
-                        state.cheatBuildSelection = static_cast<std::size_t>(releasedTarget.index);
-                    } else if (releasedTarget.kind == TouchTargetKind::CheatBuildConfirmButton) {
-                        ConfirmSelectedCheatBuildInstall(state);
-                        ReloadLocalState(state);
-                        RefreshInstalledTitles(state);
-                    } else if (releasedTarget.kind == TouchTargetKind::CheatBuildCancelButton) {
-                        ClearCheatBuildSelection(state);
-                        state.statusLine = UiText(state, "Instalação cancelada.", "Installation cancelled.");
-                    }
-                }
-                state.touchActive = false;
-                state.activeTouchTarget = {};
-            }
-
-            if (buttonsDown & HidNpadButton_Down) {
-                if (!state.cheatBuildIds.empty()) {
-                    state.cheatBuildSelection = std::min(state.cheatBuildSelection + 1, state.cheatBuildIds.size() - 1);
-                }
-            }
-            if (buttonsDown & HidNpadButton_Up) {
-                if (state.cheatBuildSelection > 0) {
-                    state.cheatBuildSelection -= 1;
-                }
-            }
-            if (buttonsDown & HidNpadButton_A) {
-                ConfirmSelectedCheatBuildInstall(state);
-                ReloadLocalState(state);
-                RefreshInstalledTitles(state);
-            } else if (buttonsDown & HidNpadButton_B) {
-                ClearCheatBuildSelection(state);
-                state.statusLine = UiText(state, "Instalação cancelada.", "Installation cancelled.");
-            }
-
-            visibleEntries = BuildVisibleEntries(state);
-            RenderUi(session, state, visibleEntries);
-            continue;
-        }
-
-        HidTouchScreenState touchState{};
-        const size_t touchStates = hidGetTouchScreenStates(&touchState, 1);
-        const bool isTouching = touchStates > 0 && touchState.count > 0;
-
-        if (isTouching) {
-            state.lastTouchX = static_cast<int>(touchState.touches[0].x);
-            state.lastTouchY = static_cast<int>(touchState.touches[0].y);
-            const TouchTarget currentTouchTarget = HitTestTouchTarget(state, visibleEntries, state.lastTouchX, state.lastTouchY);
-
-            if (!state.touchActive) {
-                state.touchActive = true;
-                state.activeTouchTarget = currentTouchTarget;
-                PreviewTouchTarget(state, currentTouchTarget);
-            } else {
-                PreviewTouchTarget(state, currentTouchTarget);
-            }
-        } else if (state.touchActive) {
-            const TouchTarget releasedTarget = HitTestTouchTarget(state, visibleEntries, state.lastTouchX, state.lastTouchY);
-            if (SameTouchTarget(state.activeTouchTarget, releasedTarget)) {
-                ActivateTouchTarget(state, releasedTarget);
-            }
-            state.touchActive = false;
-            state.activeTouchTarget = {};
-        }
-
-        const u64 exitButtons = HidNpadButton_Minus;
-        if (state.exitRequested || (CanUseExitControl() && (buttonsDown & exitButtons))) {
-            state.statusLine = UseEnglish(state) ? "Closing application..." : "Encerrando aplicativo...";
-            break;
-        }
-        if (buttonsDown & HidNpadButton_Plus) {
-            OpenSearchDialog(state);
-        }
-        if (buttonsDown & HidNpadButton_Right) {
-            state.focus = AppState::FocusPane::Catalog;
-        }
-        if (buttonsDown & HidNpadButton_Left) {
-            state.focus = AppState::FocusPane::Sections;
-        }
-        if (buttonsDown & HidNpadButton_Down) {
-            if (state.focus == AppState::FocusPane::Sections) {
-                currentSectionIndex = (currentSectionIndex + 1) % sections.size();
-                state.section = sections[currentSectionIndex];
-                state.selection = 0;
-                InvalidateVisibleEntries(state);
-                EnsureCheatsIndexReady(state, false);
-                EnsureSavesIndexReady(state, false);
-            } else if (!visibleEntries.empty()) {
-                state.selection = std::min(state.selection + 1, visibleEntries.size() - 1);
-            }
-        }
-        if (buttonsDown & HidNpadButton_Up) {
-            if (state.focus == AppState::FocusPane::Sections) {
-                currentSectionIndex = (currentSectionIndex + sections.size() - 1) % sections.size();
-                state.section = sections[currentSectionIndex];
-                state.selection = 0;
-                InvalidateVisibleEntries(state);
-                EnsureCheatsIndexReady(state, false);
-                EnsureSavesIndexReady(state, false);
-            } else if (state.selection > 0) {
-                state.selection -= 1;
-            }
-        }
-        if (buttonsDown & HidNpadButton_L) {
-            CycleLanguage(state);
-        }
-        if (buttonsDown & HidNpadButton_R) {
-            CycleTheme(state);
-        }
-        if (buttonsDown & HidNpadButton_Y) {
-            CycleSortMode(state);
-        }
-        if (buttonsDown & HidNpadButton_X) {
-            SetProgress(state,
-                        UiText(state, u8"Atualizando", "Refreshing"),
-                        UiText(state, u8"Recarregando dados locais...", "Reloading local data..."),
-                        10);
-            ReloadLocalState(state);
-            const bool allowNetworkRefresh = !IsRyujinxGuestEnvironment();
-            SetProgress(state,
-                        UiText(state, u8"Atualizando", "Refreshing"),
-                        allowNetworkRefresh
-                            ? UiString(state,
-                                       "ui.progress.checking_catalog_and_cache",
-                                       u8"Verificando catálogo e cache...",
-                                       "Checking catalog and cache...")
-                            : UiString(state,
-                                       "ui.progress.using_local_catalog_cache",
-                                       u8"Usando cache local do catálogo...",
-                                       "Using local catalog cache..."),
-                        35);
-            if (LoadCatalog(state, false, allowNetworkRefresh, allowNetworkRefresh, allowNetworkRefresh)) {
-                SetProgress(state,
-                            UiText(state, u8"Atualizando", "Refreshing"),
-                            UiText(state, u8"Lendo títulos instalados...", "Reading installed titles..."),
-                            60);
-                RefreshInstalledTitles(state);
-                if (state.section == ContentSection::Cheats) {
-                    SetProgress(state,
-                                UiText(state, u8"Atualizando", "Refreshing"),
-                                UiText(state,
-                                       allowNetworkRefresh ? u8"Atualizando índice de trapaças..." : u8"Usando índice local de trapaças...",
-                                       allowNetworkRefresh ? "Updating cheats index..." : "Using local cheats index..."),
-                                82);
-                    EnsureCheatsIndexReady(state, allowNetworkRefresh, allowNetworkRefresh);
-                } else if (state.section == ContentSection::SaveGames) {
-                    SetProgress(state,
-                                UiText(state, u8"Atualizando", "Refreshing"),
-                                UiText(state,
-                                       allowNetworkRefresh ? u8"Atualizando índice de saves..." : u8"Usando índice local de saves...",
-                                       allowNetworkRefresh ? "Updating saves index..." : "Using local saves index..."),
-                                82);
-                    EnsureSavesIndexReady(state, allowNetworkRefresh, allowNetworkRefresh);
-                }
-                state.statusLine = UiString(state,
-                                            "ui.status.catalog_and_title_search_updated",
-                                            "Catálogo e busca de títulos atualizados.",
-                                            "Catalog and title search updated.");
-            }
-            SetProgress(state, UiText(state, u8"Atualizando", "Refreshing"), UiText(state, u8"Concluído.", "Done."), 100);
-            ClearProgress(state);
-        }
-        if (buttonsDown & HidNpadButton_A) {
-            HandleSelectionAction(state);
-            if (!state.installConfirmVisible && !state.variantSelectVisible && !state.cheatBuildSelectVisible) {
-                ReloadLocalState(state);
-                RefreshInstalledTitles(state);
-            }
-        }
-
-        visibleEntries = BuildVisibleEntries(state);
-        RenderUi(session, state, visibleEntries);
+        PrefetchVisibleThumbnail(state, updatedItems);
+        RenderUi(session, state, updatedItems);
     }
 
+    StopThumbnailWorker(state);
+    state.activeSession = nullptr;
     ShutdownPlatform(session);
     return 0;
 }
 
 }  // namespace mil
-
